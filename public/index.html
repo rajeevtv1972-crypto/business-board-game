@@ -550,17 +550,23 @@ $("rollBtn").onclick=roll;$("endBtn").onclick=endTurn;$("buildBtn").onclick=buil
 (()=>{
  const KEY='desiTycoonSavedMatchV1',saveBtn=document.getElementById('saveGameBtn'),resumeBtn=document.getElementById('resumeGameBtn'),status=document.getElementById('saveGameStatus');
  if(!saveBtn||!resumeBtn||!status)return;
- let saveTimer=null,restoring=false;
+ let saveTimer=null,restoring=false,awaitingResume=false;
+ function readSave(){
+  const data=JSON.parse(localStorage.getItem(KEY)||'null');
+  return data&&data.version===1&&Array.isArray(data.players)&&Array.isArray(data.spaces)?data:null;
+ }
  const say=(msg,kind='')=>{status.textContent=msg;status.className='save-status'+(kind?' '+kind:'')};
  function snapshot(){return {version:1,savedAt:new Date().toISOString(),players:players.map(p=>({...p})),spaces:spaces.map(s=>({id:s.id,owner:s.owner,houses:s.houses,mortgaged:s.mortgaged})),current,rolled,lastRoll:[...lastRoll],gameOver,log:[...document.querySelectorAll('#log div')].map(x=>x.textContent).reverse()};}
- function save(manual=false){if(restoring||!players.length)return;try{localStorage.setItem(KEY,JSON.stringify(snapshot()));say(manual?'Match saved on this device. 💾':'Autosaved · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'saved')}catch(e){say('Could not save. Check browser storage settings.','warn')}}
- function queueSave(){if(restoring)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),120)}
- function resume(){let data;try{data=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){data=null}if(!data||data.version!==1||!Array.isArray(data.players)||!Array.isArray(data.spaces)){say('No valid saved match found on this device.','warn');return}if(moving){say('Wait for the current token movement to finish, then resume.','warn');return}restoring=true;try{players=data.players.map(p=>({...p}));const saved=new Map(data.spaces.map(s=>[s.id,s]));spaces.forEach(s=>{const v=saved.get(s.id);s.owner=v?v.owner:null;s.houses=v?v.houses||0:0;s.mortgaged=v?!!v.mortgaged:false});current=Math.max(0,Math.min(players.length-1,Number(data.current)||0));rolled=!!data.rolled;lastRoll=Array.isArray(data.lastRoll)&&data.lastRoll.length===2?data.lastRoll:[1,1];gameOver=!!data.gameOver;document.getElementById('log').innerHTML='';(data.log||[]).forEach(t=>{const el=document.createElement('div');el.textContent=t;document.getElementById('log').appendChild(el)});render();document.getElementById('turnStatus').textContent=gameOver?'Match complete — saved result restored.':rolled?'Turn in progress — saved state restored.':'Saved match restored. Roll when ready.';document.getElementById('dice').textContent='⚄ '+lastRoll[0]+'  ⚄ '+lastRoll[1];say('Saved match restored. Welcome back! 🎲','saved');}finally{restoring=false}}
+ function save(manual=false){if(restoring||!players.length||(!manual&&awaitingResume))return;try{localStorage.setItem(KEY,JSON.stringify(snapshot()));awaitingResume=false;say(manual?'Match saved on this device. 💾':'Autosaved · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'saved')}catch(e){say('Could not save. Check browser storage settings.','warn')}}
+ function queueSave(){if(restoring||awaitingResume)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),120)}
+ function resume(){let data;try{data=readSave()}catch(e){data=null}if(!data){say('No valid saved match found on this device.','warn');return}if(moving){say('Wait for the current token movement to finish, then resume.','warn');return}restoring=true;try{players=data.players.map(p=>({...p}));const saved=new Map(data.spaces.map(s=>[s.id,s]));spaces.forEach(s=>{const v=saved.get(s.id);s.owner=v?v.owner:null;s.houses=v?v.houses||0:0;s.mortgaged=v?!!v.mortgaged:false});current=Math.max(0,Math.min(players.length-1,Number(data.current)||0));rolled=!!data.rolled;lastRoll=Array.isArray(data.lastRoll)&&data.lastRoll.length===2?data.lastRoll:[1,1];gameOver=!!data.gameOver;document.getElementById('log').innerHTML='';[...(data.log||[])].reverse().forEach(t=>{const el=document.createElement('div');el.textContent=t;document.getElementById('log').appendChild(el)});render();document.getElementById('turnStatus').textContent=gameOver?'Match complete — saved result restored.':rolled?'Turn in progress — saved state restored.':'Saved match restored. Roll when ready.';document.getElementById('dice').textContent='⚄ '+lastRoll[0]+'  ⚄ '+lastRoll[1];awaitingResume=false;say('Saved match restored. Welcome back! 🎲','saved');}finally{restoring=false}}
  saveBtn.addEventListener('click',()=>save(true));resumeBtn.addEventListener('click',resume);
+ // Boot-time rendering and closing an untouched tab must not overwrite a saved match.
+ document.getElementById('startBtn').addEventListener('click',()=>{awaitingResume=false;queueSave();});
  // The existing game renderer updates these elements after transactions and turns.
  const observer=new MutationObserver(queueSave);['players','board','log','turnName','turnStatus'].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,characterData:true})});
  window.addEventListener('beforeunload',()=>save(false));
- try{if(localStorage.getItem(KEY)){resumeBtn.textContent='↩️ Resume saved ✓';say('A saved match is available on this device.','saved')}}catch(e){say('Browser storage is unavailable; manual saving may not work.','warn')}
+ try{if(readSave()){awaitingResume=true;resumeBtn.textContent='↩️ Resume saved ✓';say('Saved match ready. Resume it or start a new match.','saved')}}catch(e){say('Browser storage is unavailable; manual saving may not work.','warn')}
 })();
 </script>
 
