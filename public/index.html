@@ -381,11 +381,13 @@ function auction(s){
    const p=players[+$("bidder").value];
    if(!p||p.bankrupt){$("bidState").textContent="Choose an active player.";return}
    if(winner&&p.id===winner.id){$("bidState").textContent="The highest bidder cannot bid against themselves. Choose another player.";advanceAfterBid(p);return}
-   const requested=Math.floor(Number($("bidAmount").value)||0);
+   const input=$("bidAmount").value.trim();
+   const requested=Math.floor(Number(input));
+   if(!input||!Number.isFinite(requested)||requested<1){$("bidState").textContent="Enter a bid of at least ₹1.";return}
    const amt=Math.min(Math.max(0,requested),Math.max(0,p.cash));
    if(amt<=highest||amt<1){
     $("bidState").textContent=amt<1?"This player has no cash to bid.":"Bid must beat "+money(highest)+".";
-    advanceAfterBid(p);return;
+    return;
    }
    highest=amt;winner=p;lastBidder=p.id;
    log(p.name+" bid "+money(amt)+" for "+s.name+(requested>p.cash?" (capped to available cash)":""));
