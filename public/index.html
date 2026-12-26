@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chiranth's Business — Indian Property Board Game</title>
+<meta name="theme-color" content="#142e27"><title>Chiranth's Business — Indian Property Board Game</title>
 <style>
 :root{--bg:#101b28;--panel:#fffdf8;--ink:#17251d;--muted:#6b786e;--green:#174c38;--lime:#c9ec78;--gold:#efbd50;--line:#dbe2d8}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e7eee1,#f7f3e9 60%);color:var(--ink);font:15px/1.4 system-ui,Segoe UI,sans-serif}
@@ -149,7 +149,7 @@ button:active{transform:translateY(1px);box-shadow:0 1px 0 #092d20}
 
 </head>
 <body>
-<header><div><div class="brand">CHIRANTH\’S <span>BUSINESS</span> 🎲</div><div class="sub">An original Indian property-trading game · Local pass-and-play prototype</div></div><div class="pill">2–4 players · No account required</div></header>
+<header><div><div class="brand">CHIRANTH’S <span>BUSINESS</span> 🎲</div><div class="sub">An original Indian property-trading game · Local pass-and-play prototype</div></div><div class="pill">2–4 players · No account required</div></header>
 <main>
 <section class="board-wrap"><div id="board" class="board"></div><div class="notice">Original board layout and illustrative property values. This is an early local prototype; some rule flows are simplified and should be play-tested.</div></section>
 <section id="currentTurnPanel" class="panel current-turn-panel" aria-label="Game controls">
@@ -1005,6 +1005,131 @@ main{max-width:1100px;padding:12px;display:flex;flex-direction:column;gap:12px}
  .tool-panel-host{max-height:55dvh;overflow:auto}
 }
 </style>
+<style id="tabletop-edition-2026">
+/* A premium tabletop surface. Existing game, save and online rules stay unchanged. */
+:root{--bg:#12382d;--panel:#fffdf6;--ink:#1d2c25;--muted:#53665a;--green:#1b5a43;--lime:#e6efb0;--gold:#e6bf69;--line:#b7bea6;--shadow:0 6px 0 #0a2c21,0 16px 35px #071e1960}
+body{background:radial-gradient(ellipse at 60% 0%,#30604a,transparent 46%),repeating-linear-gradient(115deg,#ffffff02 0 1px,transparent 1px 5px),#133f32;background-attachment:scroll;color:var(--ink)}
+header{background:#142e27;color:#f8f4db;box-shadow:0 3px 0 #ae9053;border-bottom:1px solid #99804d;backdrop-filter:none}
+header .brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.04em;font-weight:800;color:#f7f0db;text-shadow:none;gap:6px}
+header .brand span{background:none;color:#e8c978}
+header .sub{color:#bfd1c2}
+header .pill{background:#344f3f;border:1px solid #657b61;color:#edf1d8}
+.board-wrap,.panel,.tool-panel-host,.current-turn-panel{border:1px solid #a79e81;background:linear-gradient(145deg,#fffdf6,#f2ecd9);box-shadow:var(--shadow)}
+.board-wrap{background:linear-gradient(145deg,#98734c,#5d3927 58%,#8a6846);border:1px solid #c09b61;padding:9px;box-shadow:0 4px 0 #482c22,0 10px 30px #071e1960,inset 0 1px #fff3;border-radius:13px}
+.board-wrap .notice{color:#f9e7b9;font-size:.74rem}
+.board{border:1px solid #61482f;background:#5a4232;box-shadow:inset 0 2px 4px #0007;padding:1px;border-radius:5px}
+.tile{background:linear-gradient(160deg,#fffdf2,#eae4ce);border-color:#baa982;box-shadow:inset 0 1px 0 #fff}
+.tile.corner{background:linear-gradient(145deg,#f2e8cb,#d4daba)}
+.tile.center{background:radial-gradient(ellipse at 30% 20%,#326b4d,#164b39 60%,#0f3628);border:1px solid #8eb58c;box-shadow:inset 0 0 0 2px #b5cb8a30,inset 0 0 30px #061b1266}
+.center h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em;color:#f6dfad;text-shadow:0 2px 3px #0007}
+.center p{color:#e0ead7}.center .status{color:#e9efc5;border-color:#e9efc57a;background:#082c1f70}
+.panel:hover,.board-wrap:hover{border-color:#b8a279;box-shadow:var(--shadow)}
+.current-turn-panel{border-radius:16px}
+.primary-game-actions button,.dice-buttons button{border-radius:8px;box-shadow:0 3px 0 #0d3829;min-height:44px}
+.primary-game-actions .sell-action{box-shadow:0 3px 0 #084555}.primary-game-actions .redeem-action{box-shadow:0 3px 0 #104727}.primary-game-actions .trade-action{box-shadow:0 3px 0 #6b1117}
+.current-turn-caption{color:#53665a;letter-spacing:.13em}
+.current-player-name{color:#235a42;font-family:Georgia,"Times New Roman",serif;font-weight:850}
+.seat-player-card{border-color:#d6ccb3;background:linear-gradient(145deg,#fffdf6,#ece5d2);box-shadow:0 2px 0 #dbcdb0}
+.seat-player-card.is-active{border:2px solid #877139;padding:9px;background:linear-gradient(135deg,#fff3c9,#f9efdc);box-shadow:0 3px 0 #cab57c}
+.seat-player-cash{color:#23583e;font-variant-numeric:tabular-nums;line-height:1.1}
+.seat-player-meta{color:#536255}
+.seat-turn-badge{background:#315f43;border-color:#315f43;color:#f8f5df}
+.turn-center .dice{border:1px solid #c2b48c;border-radius:10px;background:linear-gradient(150deg,#fffef6,#e8dec5);box-shadow:inset 0 1px #fff,0 3px 0 #cbbd96}
+#rollBtn{background:linear-gradient(145deg,#eac673,#bc8840);color:#30220d;box-shadow:0 3px 0 #865a25}
+#endBtn{background:linear-gradient(145deg,#347e47,#1b593a)}
+#endBtn:disabled{background:#aab8a9;color:#28392e;opacity:.6}
+.btn2,.tool-button,.jail-card-action{background:linear-gradient(145deg,#fffdf6,#eae3d0);color:#234532;border:1px solid #c1b596;box-shadow:0 2px 0 #b8a98d}
+.tool-button[aria-expanded=true]{background:#2e6547;color:#fffbea;border-color:#285139;box-shadow:0 2px 0 #122f24}
+.tool-panel-host{border-radius:13px;color:var(--ink)}
+.dialog{border:2px solid #bfa267;background:linear-gradient(145deg,#fffdf3,#f4eddd);box-shadow:0 6px 0 #9a7c49,0 22px 50px #071e1980;border-radius:18px}
+.dialog h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em;font-size:1.5rem}
+.modal{background:#071d16c7;backdrop-filter:none}
+.property-showcase{border-color:#c2b38f;background:linear-gradient(145deg,#fffdf5,#f0e7d1)}
+.property-showcase .property-stat{background:#fffef6;border-color:#dccdb0}
+button:focus-visible,input:focus-visible,select:focus-visible,.tile[role=button]:focus-visible{outline:3px solid #c88b26;outline-offset:2px}
+@media(min-width:1000px){
+ main{display:grid;grid-template-columns:minmax(0,min(61vw,calc((100dvh - 130px)*.91),840px)) minmax(340px,430px);gap:14px;justify-content:center;align-items:start;max-width:1420px}
+ .board-wrap{grid-column:1;grid-row:1/3;max-width:none;width:100%;margin:0}
+ .current-turn-panel{grid-column:2;grid-row:1;align-self:start;gap:12px;padding:12px}
+ #quickTools{grid-column:2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start}
+ #toolPanelHost,.side{grid-column:1/-1}
+ .turn-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .turn-center{display:flex;grid-column:1/-1;grid-row:1;gap:9px;padding:4px 0 7px}
+ .seat-left{grid-column:1;grid-row:2}.seat-right{grid-column:2;grid-row:2}
+ .dice-buttons{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+ .primary-game-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .primary-game-actions button{font-size:.72rem;min-height:40px}
+ .primary-game-actions button:nth-last-child(-n+2){grid-column:auto}
+ .turn-center .dice{font-size:2.8rem}
+ .seat-player-cash{font-size:1.25rem}
+}
+@media(max-width:600px) and (orientation:portrait){
+ body{background:radial-gradient(ellipse at 50% 0%,#30604a,transparent 70%),#133f32}
+ header{padding:7px 8px;min-height:42px}
+ header .brand{font-size:clamp(.84rem,3.7vw,1.07rem)}
+ .board-wrap{width:min(100%,calc(100dvh - 292px),56dvh);padding:3px;border-radius:8px}
+ .board{border:0;padding:0;border-radius:4px}
+ .current-turn-panel{padding:6px;gap:6px;border-radius:11px}
+ .seat-player-card{padding:5px 3px;background:#f9f4e6}
+ .seat-player-card.is-active{padding:4px 2px;border-width:2px;background:#fff2c9}
+ .seat-player-cash{font-size:clamp(.78rem,3vw,1rem);white-space:nowrap}
+ .seat-player-name{font-size:clamp(.59rem,2.15vw,.76rem)}
+ .seat-player-meta,.seat-player-foot{font-size:clamp(.51rem,1.75vw,.64rem)}
+ .turn-center .dice{font-size:clamp(1.5rem,5.5vw,2.05rem)}
+ .current-player-name{font-size:clamp(.72rem,2.5vw,.9rem)}
+ .turn-status{font-size:clamp(.57rem,1.85vw,.7rem);line-height:1.18}
+ .primary-game-actions button{min-height:36px;font-size:clamp(.5rem,1.75vw,.68rem);border-radius:6px;box-shadow:0 2px 0 #283a25}
+ .dice-buttons button{min-height:36px;font-size:.7rem;box-shadow:0 2px 0 #6b572d}
+ #mobileMenuBtn{min-height:42px;border-radius:8px;background:#f4e8c8;color:#1d422f;border:1px solid #d7c396;box-shadow:0 2px 0 #836b44}
+ #quickTools.menu-open .tool-button{min-height:44px}
+ .side>.panel,#toolPanelHost{box-shadow:none}
+ .dialog-actions button{min-height:44px}
+}
+@media(max-width:380px) and (orientation:portrait){
+ .board-wrap{width:min(100%,calc(100dvh - 278px),56dvh)}
+ .primary-game-actions button{font-size:.48rem}
+ .dice-buttons button{min-height:32px}
+}
+@media(max-width:900px) and (orientation:landscape){
+ .board-wrap{padding:3px}.seat-player-card.is-active{padding:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tile,.tile.landed,.tile.just-purchased,.token,.dice,.dice.rolling,.modal,.dialog,.tool-panel-host{animation:none!important;transition:none!important}
+ button:active,button:hover:not(:disabled),.tile:not(.center):hover{transform:none!important}
+}
+/* Override inherited layout placements so the seats really flank the turn controls. */
+.board{background:radial-gradient(ellipse at 50% 43%,#244e3a,#163a2d 68%)}
+.current-turn-panel{align-items:stretch}
+.current-turn-panel #dice{text-align:center}
+#quickTools{width:100%;align-self:stretch}
+@media(max-width:600px) and (orientation:portrait){
+ .turn-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) minmax(0,1fr);gap:5px;align-items:stretch}
+ .seat-left{grid-column:1;grid-row:1}
+ .seat-right{grid-column:3;grid-row:1}
+ .turn-center{grid-column:2;grid-row:1;gap:4px}
+ .primary-game-actions button{min-height:38px}
+ .dice-buttons button{min-height:38px}
+ .seat-player-card{min-height:68px}
+ .seat-player-cash{font-size:clamp(.78rem,3vw,1rem)}
+ #mobileMenuBtn{grid-column:1/-1;width:100%}
+}
+@media(max-width:380px) and (orientation:portrait){
+ .turn-stage{gap:3px}
+ .dice-buttons button{min-height:34px;font-size:.66rem}
+ .primary-game-actions button{min-height:34px}
+}
+@media(max-height:740px) and (max-width:600px) and (orientation:portrait){
+ .board-wrap{width:min(100%,calc((100dvh - 256px)*.91))}
+}
+@media(min-width:1000px){
+ main{grid-template-rows:max-content auto}
+ #quickTools{align-self:start}
+}
+@media(max-width:340px) and (max-height:700px) and (orientation:portrait){
+ .board-wrap{width:min(100%,calc((100dvh - 345px)*.91))}
+}
+</style>
+
 <script id="ai-opponents-runtime">
 (()=>{
  const countEl=document.getElementById('playerCount'),aiEl=document.getElementById('aiCount'),hint=document.getElementById('aiHint'),start=document.getElementById('startBtn');
